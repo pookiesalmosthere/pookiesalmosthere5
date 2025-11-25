@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pookie's Almost Here</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffeef5, #132135 55%, #050813 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .snow-layer {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10vh;
+      font-size: 16px;
+      opacity: 0.8;
+      animation-name: snow-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snow-fall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(0, 110vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 950px;
+      width: 100%;
+      background: radial-gradient(circle at top left, rgba(255, 210, 230, 0.14), rgba(6, 12, 30, 0.92));
+      border-radius: 30px;
+      padding: 30px 22px 28px;
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      overflow: hidden;
+      margin: 40px auto;
+    }
+
+    .lights {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .light-string {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 40px;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 18px;
+    }
+
+    .light-string.top {
+      top: 0;
+      transform: translateY(-4px);
+    }
+
+    .light-string.bottom {
+      bottom: 0;
+      transform: translateY(4px) rotate(180deg);
+    }
+
+    .bulb {
+      width: 12px;
+      height: 20px;
+      border-radius: 10px;
+      background: #ffb3c1;
+      box-shadow: 0 0 8px rgba(255, 179, 193, 0.9);
+      animation: twinkle 2.2s ease-in-out infinite alternate;
+    }
+
+    .bulb:nth-child(3n) {
+      background: #ffd966;
+      box-shadow: 0 0 8px rgba(255, 217, 102, 0.95);
+      animation-delay: 0.6s;
+    }
+
+    .bulb:nth-child(4n) {
+      background: #8de3ff;
+      box-shadow: 0 0 8px rgba(141, 227, 255, 0.9);
+      animation-delay: 1.1s;
+    }
+
+    .bulb:nth-child(5n) {
+      background: #9bffb4;
+      box-shadow: 0 0 8px rgba(155, 255, 180, 0.9);
+      animation-delay: 1.6s;
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: 0.5;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(2px);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      margin-bottom: 6px;
+    }
+
+    .badge span.emoji {
+      font-size: 18px;
+    }
+
+    h1 {
+      margin-top: 12px;
+      font-size: clamp(34px, 6vw, 46px);
+      line-height: 1.1;
+      font-weight: 600;
+    }
+
+    .script-line {
+      font-family: "Sacramento", cursive;
+      font-size: clamp(26px, 4.4vw, 34px);
+      color: #ffccdd;
+      margin-top: 4px;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .datetime {
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: 0.78;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #ffcfdf;
+    }
+
+    .timer {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      min-width: 90px;
+      padding: 16px 12px 12px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(239, 60, 97, 0.22), rgba(37, 76, 116, 0.92));
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .time-value {
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .time-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.8;
+      margin-top: 3px;
+    }
+
+    .eta-line {
+      margin-top: 16px;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    .eta-line span {
+      color: #ffe29f;
+      font-weight: 500;
+    }
+
+    .bits-zone {
+      margin-top: 24px;
+      position: relative;
+      min-height: 120px;
+    }
+
+    .bit-button {
+      position: absolute;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: radial-gradient(circle at top left, #ffe29f, #ff719a);
+      color: #2a0d15;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      transform-origin: center;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backface-visibility: hidden;
+    }
+
+    .bit-button span.bit-label {
+      display: inline-block;
+    }
+
+    .bit-button:hover {
+      transform: translateY(-2px) rotate(-1deg) scale(1.03);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .bit-button:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .bit-1 {
+      top: 4px;
+      left: 6%;
+      transform: rotate(-6deg);
+    }
+
+    .bit-2 {
+      top: 40px;
+      right: 10%;
+      transform: rotate(4deg);
+    }
+
+    .bit-3 {
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+    }
+
+    .bit-flip {
+      animation: bitFlip 0.45s ease;
+    }
+
+    @keyframes bitFlip {
+      0% {
+        transform: perspective(500px) rotateY(0deg);
+      }
+      50% {
+        transform: perspective(500px) rotateY(90deg);
+      }
+      100% {
+        transform: perspective(500px) rotateY(0deg);
+      }
+    }
+
+    .gif-section {
+      margin-top: 36px;
+      text-align: left;
+    }
+
+    .gif-section h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .gif-section p {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .gif-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .gif-grid img {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      max-height: 130px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+    }
+
+    .gif-note {
+      font-size: 12px;
+      opacity: 0.8;
+      font-style: italic;
+    }
+
+    .footer-text {
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .arrived-message {
+      margin-top: 24px;
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffe29f;
+      text-shadow: 0 0 14px rgba(255, 226, 159, 0.6);
+    }
+
+    .mini-trees {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .corner-emoji {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .corner-emoji.tl {
+      top: 18px;
+      left: 18px;
+    }
+
+    .corner-emoji.tr {
+      top: 18px;
+      right: 18px;
+    }
+
+    .corner-emoji.bl {
+      bottom: 18px;
+      left: 18px;
+    }
+
+    .corner-emoji.br {
+      bottom: 18px;
+      right: 18px;
+    }
+
+    /* Cookie flood layer */
+    #cookieFlood {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .cookie-phrase {
+      position: absolute;
+      font-size: 12px;
+      color: #ffe6f2;
+      text-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+      white-space: nowrap;
+      opacity: 0;
+      animation: cookiePop 0.6s ease forwards;
+    }
+
+    @keyframes cookiePop {
+      0% {
+        transform: scale(0.6) rotate(-8deg);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(4deg);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        display: block;
+        padding: 16px 8px;
+      }
+
+      .container {
+        margin: 24px auto 40px;
+        padding: 24px 14px 20px;
+      }
+
+      .bits-zone {
+        min-height: 150px;
+      }
+
+      .bit-1 {
+        top: 0;
+        left: 50%;
+        transform: translateX(-70%) rotate(-6deg);
+      }
+
+      .bit-2 {
+        top: 52px;
+        right: 12%;
+      }
+
+      .bit-3 {
+        bottom: -4px;
+        left: 50%;
+      }
+
+      .gif-section {
+        text-align: center;
+      }
+
+      .cookie-phrase {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer">
+    <div class="snowflake" style="left:5%; animation-duration:10s; animation-delay:0s;">❄️</div>
+    <div class="snowflake" style="left:18%; animation-duration:12s; animation-delay:1.5s;">❅</div>
+    <div class="snowflake" style="left:30%; animation-duration:9s; animation-delay:0.8s;">❆</div>
+    <div class="snowflake" style="left:45%; animation-duration:11s; animation-delay:2.1s;">❄️</div>
+    <div class="snowflake" style="left:60%; animation-duration:13s; animation-delay:0.3s;">❅</div>
+    <div class="snowflake" style="left:72%; animation-duration:10.5s; animation-delay:3s;">❆</div>
+    <div class="snowflake" style="left:85%; animation-duration:12.5s; animation-delay:1.2s;">❄️</div>
+  </div>
+
+  <div class="container">
+    <div class="lights">
+      <div class="light-string top">
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div>
+      </div>
+      <div class="light-string bottom">
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div>
+      </div>
+    </div>
+
+    <div class="corner-emoji tl">🎄</div>
+    <div class="corner-emoji tr">🧸</div>
+    <div class="corner-emoji bl">🍪</div>
+    <div class="corner-emoji br">🎁</div>
+
+    <div class="badge">
+      <span class="emoji">🎅</span>
+      <span>Christmas trip countdown</span>
+    </div>
+
+    <h1>Pookie is almost here</h1>
+    <div class="script-line">New York Christmas edition</div>
+
+    <p class="subtitle">
+      Counting down until she lands so Christmas in New York can officially begin.
+    </p>
+
+    <p class="datetime">
+      Landing time
+      <span class="highlight">Wednesday, November 26, 2025</span><br />
+      at <span class="highlight">6:30 AM</span> Eastern in New York.
+    </p>
+
+    <p class="eta-line">
+      Estimated arrival to you in the city
+      <span>somewhere in the 8 AM hour</span>.
+    </p>
+
+    <div class="timer" id="timer">
+      <div class="time-box">
+        <div class="time-value" id="days">0</div>
+        <div class="time-label">Days</div>
+      </div>
+      <div class="time-box">
+        <div class="time-value" id="hours">00</div>
+        <div class="time-label">Hours</div>
+      </div>
+      <div class="time-box">
+        <div class="time-value" id="minutes">00</div>
+        <div class="time-label">Minutes</div>
+      </div>
+      <div class="time-box">
+        <div class="time-value" id="seconds">00</div>
+        <div class="time-label">Seconds</div>
+      </div>
+    </div>
+
+    <div class="bits-zone">
+      <button class="bit-button bit-1" id="bit1">
+        <span class="bit-label">bits</span> ✨
+      </button>
+      <button class="bit-button bit-2" id="bit2">
+        <span class="bit-label">bits</span> 💫
+      </button>
+      <button class="bit-button bit-3" id="bit3">
+        <span class="bit-label">bits</span> 🎀
+      </button>
+    </div>
+
+    <div class="arrived-message" id="arrivedMessage" style="display:none;">
+      She is here. Put the phone down and go get your Pookie.
+      <div class="mini-trees">🎄🧸🍪🎄</div>
+    </div>
+
+    <section class="gif-section">
+      <h2>Little Christmas energy</h2>
+      <p>
+        Christmas trees, cozy bears, and cookies while you wait.
+      </p>
+
+      <div class="gif-grid">
+        <img src="https://media.tenor.com/KGpmkhr0bFwAAAAM/bear-panda.gif" alt="Cute Christmas bear gif" />
+        <img src="https://media.tenor.com/SimhVCS-uhIAAAAM/rudolph-cute.gif" alt="Rudolph Christmas gif" />
+        <img src="https://i.pinimg.com/originals/20/87/78/2087784170b31b0b8baa9e77de2a6ef4.gif" alt="Christmas cookies gif" />
+      </div>
+
+      <p class="gif-note">
+        Your chosen Christmas gifs, holding down the vibes until the real one arrives.
+      </p>
+    </section>
+
+    <p class="footer-text">
+      PookiesAlmostHere dot com · New York holiday countdown
+    </p>
+  </div>
+
+  <div id="cookieFlood"></div>
+
+  <script>
+    // Countdown target
+    // She lands Wednesday November 26 2025 at 6:30 AM Eastern
+    // Eastern Standard Time is UTC-5, so UTC time is 2025-11-26 at 11:30
+    const targetDate = new Date(Date.UTC(2025, 10, 26, 11, 30, 0));
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const arrivedMessage = document.getElementById("arrivedMessage");
+    const timerEl = document.getElementById("timer");
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate.getTime() - now.getTime();
+
+      if (diff <= 0) {
+        daysEl.textContent = "0";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+
+        arrivedMessage.style.display = "block";
+        timerEl.style.opacity = "0.25";
+
+        clearInterval(intervalId);
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / (60 * 60 * 24));
+      const hours = Math.floor((totalSeconds % (60 * 60 * 24)) / (60 * 60));
+      const minutes = Math.floor((totalSeconds % (60 * 60)) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = days;
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+      secondsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    const intervalId = setInterval(updateCountdown, 1000);
+
+    // Bits button logic
+    const bit1 = document.getElementById("bit1");
+    const bit2 = document.getElementById("bit2");
+    const bit3 = document.getElementById("bit3");
+
+    let bit1State = 0;
+
+    function animateBit(button) {
+      button.classList.add("bit-flip");
+      button.addEventListener("animationend", () => {
+        button.classList.remove("bit-flip");
+      }, { once: true });
+    }
+
+    bit1.addEventListener("click", () => {
+      animateBit(bit1);
+      const label = bit1.querySelector(".bit-label");
+
+      if (bit1State === 0) {
+        label.textContent = "wait a second....";
+        bit1State = 1;
+      } else if (bit1State === 1) {
+        label.textContent = "are you a talking cookie???";
+        bit1State = 2;
+      } else {
+        label.textContent = "are you a talking cookie???";
+      }
+    });
+
+    bit2.addEventListener("click", () => {
+      animateBit(bit2);
+      const label = bit2.querySelector(".bit-label");
+      label.textContent = "you got that maui wowie ❤️";
+    });
+
+    // Cookie monster flood logic
+    const cookieFlood = document.getElementById("cookieFlood");
+    const cookieText = "do you like it when i call you cookie monster?";
+    let bit3Started = false;
+    let cookieCount = 0;
+    let cookieInterval = null;
+    const maxCookiePhrases = 140;
+
+    function spawnCookiePhrase() {
+      if (cookieCount >= maxCookiePhrases) {
+        clearInterval(cookieInterval);
+        return;
+      }
+
+      const phrase = document.createElement("div");
+      phrase.className = "cookie-phrase";
+      phrase.textContent = cookieText;
+
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+
+      const marginX = 40;
+      const marginY = 40;
+
+      const x = Math.random() * Math.max(10, viewportWidth - marginX);
+      const y = Math.random() * Math.max(10, viewportHeight - marginY);
+
+      phrase.style.left = x + "px";
+      phrase.style.top = y + "px";
+
+      const rotation = (Math.random() * 16) - 8;
+      phrase.style.transform = "scale(1) rotate(" + rotation + "deg)";
+
+      cookieFlood.appendChild(phrase);
+      cookieCount += 1;
+    }
+
+    bit3.addEventListener("click", () => {
+      animateBit(bit3);
+      const label = bit3.querySelector(".bit-label");
+      label.textContent = cookieText;
+
+      if (!bit3Started) {
+        bit3Started = true;
+        cookieInterval = setInterval(spawnCookiePhrase, 140);
+      }
+    });
+  </script>
+</body>
+</html>
